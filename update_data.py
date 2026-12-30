@@ -33,7 +33,15 @@ HEADERS = {
 WATCHLIST = [
     {"code": "SH000300", "name": "沪深300", "etfs": "510300 / 159919", "market": "A股"},
     {"code": "SH000905", "name": "中证500", "etfs": "510500 / 159922", "market": "A股"},
+    {"code": "SH000510", "name": "中证A500", "etfs": "159338 / 563360", "market": "A股"},
+    {"code": "SH000903", "name": "中证100", "etfs": "159923", "market": "A股"},
     {"code": "SZ399006", "name": "创业板指", "etfs": "159915", "market": "A股"},
+    {"code": "SZ399673", "name": "创业50", "etfs": "159949", "market": "A股"},
+    {"code": "SH000688", "name": "科创50", "etfs": "588000", "market": "A股"},
+    {"code": "CSI931643", "name": "双创50", "etfs": "159781", "market": "A股"},
+    {"code": "SH000922", "name": "中证红利", "etfs": "515080", "market": "A股"},
+    {"code": "CSIH30269", "name": "中证红利低波", "etfs": "512890", "market": "A股"},
+    {"code": "", "name": "标普红利低波50", "etfs": "—", "market": "A股"},
     {"code": "NDX", "name": "纳斯达克100", "etfs": "513100 / 159501 / 159659 / 159696", "market": "美股"},
     {"code": "SP500", "name": "标普500", "etfs": "513500 / 159655", "market": "美股"},
     {"code": "HKHSTECH", "name": "恒生科技", "etfs": "513180 / 159742", "market": "港股"},
@@ -81,7 +89,7 @@ def save_history(rows: list[dict[str, str]]) -> None:
     rows.sort(key=lambda r: (r["date"], r["code"]))
     with HISTORY_PATH.open("w", encoding="utf-8", newline="") as fh:
         fields = ["date", "code", "name", "pe", "pb", "pe_percentile", "pb_percentile"]
-        writer = csv.DictWriter(fh, fieldnames=fields)
+        writer = csv.DictWriter(fh, fieldnames=fields, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
 
@@ -104,7 +112,22 @@ def main() -> None:
         code = spec["code"]
         item = items.get(code)
         if not item:
-            warnings.append(f"接口没有返回 {code}")
+            results.append({
+                **spec,
+                "code": code or "—",
+                "date": None,
+                "pe": None,
+                "pb": None,
+                "pe_percentile": None,
+                "pb_percentile": None,
+                "dividend_yield": None,
+                "roe": None,
+                "valuation": "unknown",
+                "availability": "unavailable",
+                "source": "当前公开估值接口未覆盖",
+                "source_url": "https://danjuanfunds.com/djmodule/value-center",
+            })
+            warnings.append(f"{spec['name']}：当前公开接口未覆盖，页面保留名称但暂无估值数据")
             continue
 
         pe = float(item.get("pe") or 0)
@@ -137,6 +160,7 @@ def main() -> None:
             "dividend_yield": (float(item.get("yeild")) * 100) if item.get("yeild") else None,
             "roe": (float(item.get("roe")) * 100) if item.get("roe") else None,
             "valuation": item.get("eva_type") or "unknown",
+            "availability": "available",
             "source": "蛋卷基金公开指数估值接口",
             "source_url": "https://danjuanfunds.com/djmodule/value-center",
         }

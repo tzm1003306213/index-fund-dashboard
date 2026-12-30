@@ -27,6 +27,9 @@
     .low { color:#047857; background:#d1fae5; }
     .mid { color:#a16207; background:#fef3c7; }
     .high { color:#b91c1c; background:#fee2e2; }
+    .unknown { color:#6b7280; background:#f3f4f6; }
+    .group-row td { padding:10px 14px; color:#1d4ed8; background:#eff6ff; font-weight:700; text-align:left !important; border-top:1px solid #bfdbfe; }
+    tr.unavailable td { color:#9ca3af; }
     .bar { display:inline-block; vertical-align:middle; width:70px; height:7px; background:#eef2f7; border-radius:8px; overflow:hidden; margin-right:6px; }
     .bar i { display:block; height:100%; border-radius:8px; background:var(--blue); }
     .notice { margin-bottom:14px; padding:12px 14px; color:#92400e; background:#fffbeb; border:1px solid #fde68a; border-radius:10px; font-size:13px; }
@@ -60,15 +63,27 @@ const $ = id => document.getElementById(id);
 const pct = v => v == null ? "—" : `${Number(v).toFixed(1)}%`;
 const num = (v, digits=2) => v == null ? "—" : Number(v).toFixed(digits);
 function bar(v) { return v == null ? "—" : `<span class="bar"><i style="width:${Math.max(0,Math.min(100,Number(v)))}%"></i></span>${pct(v)}`; }
-function valuation(v) { const text = ({low:"低估",mid:"中性",high:"高估"})[v] || "—"; return `<span class="pill ${v || ''}">${text}</span>`; }
+function valuation(v) { const text = ({low:"低估",mid:"中性",high:"高估",unknown:"暂无数据"})[v] || "—"; return `<span class="pill ${v || 'unknown'}">${text}</span>`; }
 function render() {
   const q = $("search").value.trim().toLowerCase();
   const market = $("market").value;
   const key = $("sort").value;
   const rows = all.filter(x => (!market || x.market === market) && (!q || `${x.name} ${x.etfs} ${x.code}`.toLowerCase().includes(q)));
-  rows.sort((a,b) => key === "name" ? a.name.localeCompare(b.name, "zh-CN") : (Number(b[key] ?? -1) - Number(a[key] ?? -1)));
+  const marketOrder = {"A股":0, "美股":1, "港股":2};
+  rows.sort((a,b) => {
+    const marketDiff = (marketOrder[a.market] ?? 99) - (marketOrder[b.market] ?? 99);
+    if (marketDiff) return marketDiff;
+    return key === "name" ? a.name.localeCompare(b.name, "zh-CN") : (Number(b[key] ?? -1) - Number(a[key] ?? -1));
+  });
   if (!rows.length) { $("table").innerHTML = '<div class="loading">没有符合条件的指数</div>'; return; }
-  $("table").innerHTML = `<table><thead><tr><th>指数</th><th>市场</th><th>ETF参考</th><th>PE</th><th>PE分位</th><th>PB</th><th>PB分位</th><th>股息率</th><th>估值状态</th><th>数据日期</th></tr></thead><tbody>${rows.map(x => `<tr><td><div class="name">${x.name}</div><div class="etf">${x.code}</div></td><td>${x.market}</td><td>${x.etfs}</td><td>${num(x.pe)}</td><td>${bar(x.pe_percentile)}</td><td>${num(x.pb)}</td><td>${bar(x.pb_percentile)}</td><td>${pct(x.dividend_yield)}</td><td>${valuation(x.valuation)}</td><td>${x.date || '—'}</td></tr>`).join('')}</tbody></table>`;
+  let lastMarket = '';
+  const body = rows.map(x => {
+    const heading = x.market !== lastMarket ? `<tr class="group-row"><td colspan="10">${x.market}</td></tr>` : '';
+    lastMarket = x.market;
+    const rowClass = x.availability === 'unavailable' ? ' class="unavailable"' : '';
+    return `${heading}<tr${rowClass}><td><div class="name">${x.name}</div><div class="etf">${x.code}</div></td><td>${x.market}</td><td>${x.etfs}</td><td>${num(x.pe)}</td><td>${bar(x.pe_percentile)}</td><td>${num(x.pb)}</td><td>${bar(x.pb_percentile)}</td><td>${pct(x.dividend_yield)}</td><td>${valuation(x.valuation)}</td><td>${x.date || '—'}</td></tr>`;
+  }).join('');
+  $("table").innerHTML = `<table><thead><tr><th>指数</th><th>市场</th><th>ETF参考</th><th>PE</th><th>PE分位</th><th>PB</th><th>PB分位</th><th>股息率</th><th>估值状态</th><th>数据日期</th></tr></thead><tbody>${body}</tbody></table>`;
 }
 async function start() {
   try {
