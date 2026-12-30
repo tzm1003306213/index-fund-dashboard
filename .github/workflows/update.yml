@@ -2,8 +2,8 @@ name: Update index and fund data
 
 on:
   schedule:
-    # GitHub uses UTC; this runs around 19:30 Beijing time on weekdays.
-    - cron: "30 11 * * 1-5"
+    # GitHub uses UTC; this runs around 19:30 Beijing time every day.
+    - cron: "30 11 * * *"
   workflow_dispatch:
 
 permissions:
