@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>指数基金综合分析看板</title>
+  <style>
+    :root { --bg:#f5f7fb; --card:#fff; --ink:#172033; --muted:#6b7280; --line:#e5e7eb; --blue:#2563eb; --green:#059669; --amber:#d97706; --red:#dc2626; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+    .wrap { max-width:1180px; margin:0 auto; padding:28px 16px 48px; }
+    header { display:flex; justify-content:space-between; gap:20px; align-items:flex-end; margin-bottom:20px; }
+    h1 { margin:0 0 6px; font-size:26px; }
+    .sub, .meta, .foot { color:var(--muted); font-size:13px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; box-shadow:0 4px 18px rgba(20,30,60,.04); }
+    .toolbar { display:flex; flex-wrap:wrap; gap:10px; padding:14px; margin-bottom:14px; align-items:center; }
+    input, select { border:1px solid var(--line); border-radius:8px; background:#fff; padding:8px 10px; color:var(--ink); }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; min-width:850px; }
+    th, td { padding:12px 14px; border-bottom:1px solid var(--line); text-align:right; white-space:nowrap; }
+    th { color:var(--muted); font-size:12px; font-weight:600; background:#fafbfc; }
+    th:first-child, td:first-child, th:nth-child(2), td:nth-child(2), th:nth-child(3), td:nth-child(3) { text-align:left; }
+    tr:last-child td { border-bottom:0; }
+    .name { font-weight:650; }
+    .etf { color:var(--muted); font-size:12px; }
+    .pill { display:inline-block; border-radius:999px; padding:3px 9px; font-size:12px; font-weight:600; }
+    .low { color:#047857; background:#d1fae5; }
+    .mid { color:#a16207; background:#fef3c7; }
+    .high { color:#b91c1c; background:#fee2e2; }
+    .bar { display:inline-block; vertical-align:middle; width:70px; height:7px; background:#eef2f7; border-radius:8px; overflow:hidden; margin-right:6px; }
+    .bar i { display:block; height:100%; border-radius:8px; background:var(--blue); }
+    .notice { margin-bottom:14px; padding:12px 14px; color:#92400e; background:#fffbeb; border:1px solid #fde68a; border-radius:10px; font-size:13px; }
+    .foot { margin-top:14px; line-height:1.7; }
+    .loading { padding:28px; color:var(--muted); }
+    @media (max-width:700px) { .wrap { padding:20px 10px 36px; } header { display:block; } h1 { font-size:23px; } .meta { margin-top:10px; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div><h1>指数基金综合分析看板</h1><div class="sub">指数估值 · ETF · LOF · 场外指数基金｜PE/PB 分位用于长期配置参考</div></div>
+      <div id="meta" class="meta">正在读取数据…</div>
+    </header>
+    <div id="notice"></div>
+    <section class="card toolbar">
+      <label>搜索 <input id="search" type="search" placeholder="指数或ETF代码"></label>
+      <label>市场 <select id="market"><option value="">全部</option><option>A股</option><option>美股</option><option>港股</option></select></label>
+      <label>排序 <select id="sort"><option value="name">指数名称</option><option value="pe_percentile">PE分位</option><option value="pb_percentile">PB分位</option><option value="dividend_yield">股息率</option></select></label>
+    </section>
+    <section class="card table-wrap"><div id="table"><div class="loading">正在读取数据…</div></div></section>
+    <div class="foot">数据源：<a href="https://danjuanfunds.com/djmodule/value-center" target="_blank" rel="noreferrer">蛋卷基金公开指数估值接口</a>。分位越低，表示当前估值相对历史越低；不同指数的盈利结构不同，应结合 PE、PB、股息率和长期回报一起判断。</div>
+  </main>
+<script>
+let all = [];
+const $ = id => document.getElementById(id);
+const pct = v => v == null ? "—" : `${Number(v).toFixed(1)}%`;
+const num = (v, digits=2) => v == null ? "—" : Number(v).toFixed(digits);
+function bar(v) { return v == null ? "—" : `<span class="bar"><i style="width:${Math.max(0,Math.min(100,Number(v)))}%"></i></span>${pct(v)}`; }
+function valuation(v) { const text = ({low:"低估",mid:"中性",high:"高估"})[v] || "—"; return `<span class="pill ${v || ''}">${text}</span>`; }
+function render() {
+  const q = $("search").value.trim().toLowerCase();
+  const market = $("market").value;
+  const key = $("sort").value;
+  const rows = all.filter(x => (!market || x.market === market) && (!q || `${x.name} ${x.etfs} ${x.code}`.toLowerCase().includes(q)));
+  rows.sort((a,b) => key === "name" ? a.name.localeCompare(b.name, "zh-CN") : (Number(b[key] ?? -1) - Number(a[key] ?? -1)));
+  if (!rows.length) { $("table").innerHTML = '<div class="loading">没有符合条件的指数</div>'; return; }
+  $("table").innerHTML = `<table><thead><tr><th>指数</th><th>市场</th><th>ETF参考</th><th>PE</th><th>PE分位</th><th>PB</th><th>PB分位</th><th>股息率</th><th>估值状态</th><th>数据日期</th></tr></thead><tbody>${rows.map(x => `<tr><td><div class="name">${x.name}</div><div class="etf">${x.code}</div></td><td>${x.market}</td><td>${x.etfs}</td><td>${num(x.pe)}</td><td>${bar(x.pe_percentile)}</td><td>${num(x.pb)}</td><td>${bar(x.pb_percentile)}</td><td>${pct(x.dividend_yield)}</td><td>${valuation(x.valuation)}</td><td>${x.date || '—'}</td></tr>`).join('')}</tbody></table>`;
+}
+async function start() {
+  try {
+    const data = await fetch('data/latest.json', {cache:'no-store'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
+    all = data.watchlist || [];
+    $("meta").textContent = `最近更新：${data.generated_at || '—'} · 共 ${all.length} 个指数`;
+    if (data.warnings && data.warnings.length) $("notice").innerHTML = `<div class="notice">部分数据未更新：${data.warnings.join('；')}</div>`;
+    render();
+  } catch (e) { $("table").innerHTML = `<div class="loading">数据读取失败：${e.message}。请稍后刷新，或检查 data/latest.json 是否存在。</div>`; }
+}
+["search","market","sort"].forEach(id => $(id).addEventListener("input", render));
+start();
+</script>
+</body>
+</html>
+
+
+
