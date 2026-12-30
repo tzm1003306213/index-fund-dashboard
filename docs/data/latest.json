@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T14:31:06+08:00",
+  "generated_at": "2026-12-30T14:41:11+08:00",
   "data_source": "蛋卷基金公开指数估值接口",
   "source_url": "https://danjuanfunds.com/djmodule/value-center",
   "watchlist": [
@@ -38,35 +38,18 @@
       "source_url": "https://danjuanfunds.com/djmodule/value-center"
     },
     {
-      "code": "SH000510",
-      "name": "中证A500",
-      "etfs": "159338 / 563360",
-      "market": "A股",
-      "date": null,
-      "pe": null,
-      "pb": null,
-      "pe_percentile": null,
-      "pb_percentile": null,
-      "dividend_yield": null,
-      "roe": null,
-      "valuation": "unknown",
-      "availability": "unavailable",
-      "source": "当前公开估值接口未覆盖",
-      "source_url": "https://danjuanfunds.com/djmodule/value-center"
-    },
-    {
-      "code": "SH000903",
-      "name": "中证100",
-      "etfs": "159923",
+      "code": "SH000852",
+      "name": "中证1000",
+      "etfs": "512100 / 159633",
       "market": "A股",
       "date": "2026-12-29",
-      "pe": 14.8908,
-      "pb": 1.7582,
-      "pe_percentile": 79.3,
-      "pb_percentile": 84.33,
-      "dividend_yield": 2.78,
-      "roe": 11.81,
-      "valuation": "high",
+      "pe": 34.4733,
+      "pb": 1.8602,
+      "pe_percentile": 29.98,
+      "pb_percentile": 7.16,
+      "dividend_yield": 1.4000000000000001,
+      "roe": 5.4,
+      "valuation": "low",
       "availability": "available",
       "source": "蛋卷基金公开指数估值接口",
       "source_url": "https://danjuanfunds.com/djmodule/value-center"
@@ -89,23 +72,6 @@
       "source_url": "https://danjuanfunds.com/djmodule/value-center"
     },
     {
-      "code": "SZ399673",
-      "name": "创业50",
-      "etfs": "159949",
-      "market": "A股",
-      "date": null,
-      "pe": null,
-      "pb": null,
-      "pe_percentile": null,
-      "pb_percentile": null,
-      "dividend_yield": null,
-      "roe": null,
-      "valuation": "unknown",
-      "availability": "unavailable",
-      "source": "当前公开估值接口未覆盖",
-      "source_url": "https://danjuanfunds.com/djmodule/value-center"
-    },
-    {
       "code": "SH000688",
       "name": "科创50",
       "etfs": "588000",
@@ -120,23 +86,6 @@
       "valuation": "mid",
       "availability": "available",
       "source": "蛋卷基金公开指数估值接口",
-      "source_url": "https://danjuanfunds.com/djmodule/value-center"
-    },
-    {
-      "code": "CSI931643",
-      "name": "双创50",
-      "etfs": "159781",
-      "market": "A股",
-      "date": null,
-      "pe": null,
-      "pb": null,
-      "pe_percentile": null,
-      "pb_percentile": null,
-      "dividend_yield": null,
-      "roe": null,
-      "valuation": "unknown",
-      "availability": "unavailable",
-      "source": "当前公开估值接口未覆盖",
       "source_url": "https://danjuanfunds.com/djmodule/value-center"
     },
     {
@@ -171,23 +120,6 @@
       "valuation": "high",
       "availability": "available",
       "source": "蛋卷基金公开指数估值接口",
-      "source_url": "https://danjuanfunds.com/djmodule/value-center"
-    },
-    {
-      "code": "—",
-      "name": "标普红利低波50",
-      "etfs": "—",
-      "market": "A股",
-      "date": null,
-      "pe": null,
-      "pb": null,
-      "pe_percentile": null,
-      "pb_percentile": null,
-      "dividend_yield": null,
-      "roe": null,
-      "valuation": "unknown",
-      "availability": "unavailable",
-      "source": "当前公开估值接口未覆盖",
       "source_url": "https://danjuanfunds.com/djmodule/value-center"
     },
     {
@@ -242,10 +174,5 @@
       "source_url": "https://danjuanfunds.com/djmodule/value-center"
     }
   ],
-  "warnings": [
-    "中证A500：当前公开接口未覆盖，页面保留名称但暂无估值数据",
-    "创业50：当前公开接口未覆盖，页面保留名称但暂无估值数据",
-    "双创50：当前公开接口未覆盖，页面保留名称但暂无估值数据",
-    "标普红利低波50：当前公开接口未覆盖，页面保留名称但暂无估值数据"
-  ]
+  "warnings": []
 }

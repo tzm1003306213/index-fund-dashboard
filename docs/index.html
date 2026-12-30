@@ -29,7 +29,6 @@
     .high { color:#b91c1c; background:#fee2e2; }
     .unknown { color:#6b7280; background:#f3f4f6; }
     .group-row td { padding:10px 14px; color:#1d4ed8; background:#eff6ff; font-weight:700; text-align:left !important; border-top:1px solid #bfdbfe; }
-    tr.unavailable td { color:#9ca3af; }
     .bar { display:inline-block; vertical-align:middle; width:70px; height:7px; background:#eef2f7; border-radius:8px; overflow:hidden; margin-right:6px; }
     .bar i { display:block; height:100%; border-radius:8px; background:var(--blue); }
     .notice { margin-bottom:14px; padding:12px 14px; color:#92400e; background:#fffbeb; border:1px solid #fde68a; border-radius:10px; font-size:13px; }
@@ -78,12 +77,11 @@ function render() {
   if (!rows.length) { $("table").innerHTML = '<div class="loading">没有符合条件的指数</div>'; return; }
   let lastMarket = '';
   const body = rows.map(x => {
-    const heading = x.market !== lastMarket ? `<tr class="group-row"><td colspan="10">${x.market}</td></tr>` : '';
+    const heading = x.market !== lastMarket ? `<tr class="group-row"><td colspan="9">${x.market}</td></tr>` : '';
     lastMarket = x.market;
-    const rowClass = x.availability === 'unavailable' ? ' class="unavailable"' : '';
-    return `${heading}<tr${rowClass}><td><div class="name">${x.name}</div><div class="etf">${x.code}</div></td><td>${x.market}</td><td>${x.etfs}</td><td>${num(x.pe)}</td><td>${bar(x.pe_percentile)}</td><td>${num(x.pb)}</td><td>${bar(x.pb_percentile)}</td><td>${pct(x.dividend_yield)}</td><td>${valuation(x.valuation)}</td><td>${x.date || '—'}</td></tr>`;
+    return `${heading}<tr><td><div class="name">${x.name}</div><div class="etf">${x.code}</div></td><td>${x.market}</td><td>${x.etfs}</td><td>${num(x.pe)}</td><td>${bar(x.pe_percentile)}</td><td>${num(x.pb)}</td><td>${bar(x.pb_percentile)}</td><td>${pct(x.dividend_yield)}</td><td>${valuation(x.valuation)}</td></tr>`;
   }).join('');
-  $("table").innerHTML = `<table><thead><tr><th>指数</th><th>市场</th><th>ETF参考</th><th>PE</th><th>PE分位</th><th>PB</th><th>PB分位</th><th>股息率</th><th>估值状态</th><th>数据日期</th></tr></thead><tbody>${body}</tbody></table>`;
+  $("table").innerHTML = `<table><thead><tr><th>指数</th><th>市场</th><th>ETF参考</th><th>PE</th><th>PE分位</th><th>PB</th><th>PB分位</th><th>股息率</th><th>估值状态</th></tr></thead><tbody>${body}</tbody></table>`;
 }
 async function start() {
   try {
