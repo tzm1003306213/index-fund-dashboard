@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>估值资源与数据入口</title>
+  <style>
+    :root { --bg:#f5f7fb; --card:#fff; --ink:#172033; --muted:#6b7280; --line:#e5e7eb; --blue:#2563eb; --green:#047857; --amber:#92400e; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+    .wrap { max-width:1100px; margin:0 auto; padding:28px 16px 48px; }
+    header { display:flex; justify-content:space-between; align-items:flex-end; gap:20px; margin-bottom:20px; }
+    h1 { margin:0 0 6px; font-size:26px; }
+    h2 { margin:0 0 12px; font-size:18px; }
+    .sub, .meta, .muted, .foot { color:var(--muted); font-size:13px; line-height:1.7; }
+    .nav { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 18px; }
+    .nav a, .button { display:inline-block; border:1px solid var(--line); border-radius:8px; padding:8px 12px; color:var(--blue); background:#fff; text-decoration:none; cursor:pointer; font-size:13px; }
+    .nav a.active { color:#fff; background:var(--blue); border-color:var(--blue); }
+    section { margin-bottom:22px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:14px; }
+    .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; box-shadow:0 4px 18px rgba(20,30,60,.04); }
+    .card h3 { margin:0 0 6px; font-size:16px; }
+    .tag { display:inline-block; margin:0 5px 9px 0; padding:3px 8px; border-radius:999px; font-size:11px; color:var(--green); background:#d1fae5; }
+    .tag.app { color:var(--amber); background:#fef3c7; }
+    .card p { min-height:42px; margin:0 0 12px; color:var(--muted); font-size:13px; line-height:1.6; }
+    .button.primary { color:#fff; background:var(--blue); border-color:var(--blue); }
+    .button + .button { margin-left:6px; }
+    .notice { margin-bottom:14px; padding:12px 14px; color:var(--amber); background:#fffbeb; border:1px solid #fde68a; border-radius:10px; font-size:13px; line-height:1.7; }
+    .import-box { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; }
+    .import-item { border:1px dashed #cbd5e1; border-radius:10px; padding:14px; }
+    .import-item h3 { margin:0 0 8px; font-size:15px; }
+    input[type=file] { width:100%; margin:8px 0; font-size:12px; }
+    .status { min-height:22px; color:var(--muted); font-size:12px; }
+    #preview { overflow:auto; margin-top:14px; }
+    table { width:100%; min-width:600px; border-collapse:collapse; font-size:12px; }
+    th, td { padding:8px; border-bottom:1px solid var(--line); text-align:left; white-space:nowrap; }
+    th { background:#f8fafc; color:var(--muted); }
+    .foot { margin-top:18px; }
+    @media (max-width:700px) { .wrap { padding:20px 10px 36px; } header { display:block; } h1 { font-size:23px; } .button + .button { margin-left:0; margin-top:6px; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <header>
+      <div><h1>估值资源与数据入口</h1><div class="sub">公开估值看板集中入口 · 私有 App / 小程序数据支持本地文件导入</div></div>
+      <div class="meta">本页不会把你的导入文件上传到服务器</div>
+    </header>
+    <nav class="nav"><a href="index.html">指数基金看板</a><a class="active" href="resources.html">估值资源入口</a></nav>
+
+    <section>
+      <h2>公开估值看板</h2>
+      <div class="grid">
+        <article class="card"><span class="tag">全球指数 / ETF</span><h3>全球指数估值温度看板</h3><p>覆盖A股、港股、美股、欧洲、日本、黄金，并包含纳斯达克100和标普500。</p><a class="button primary" href="https://rwthyu.github.io/etf-valuation-dashboard/" target="_blank" rel="noreferrer">打开看板</a></article>
+        <article class="card"><span class="tag">ETF性价比</span><h3>ETF估值与性价比仪表盘</h3><p>查看核心指数的PE/PB分位、股息率、回撤和ETF代理。</p><a class="button primary" href="https://bryanzhang1024.github.io/etf-dashboard-auto/" target="_blank" rel="noreferrer">打开看板</a></article>
+        <article class="card"><span class="tag">多指数</span><h3>指数估值观察表</h3><p>约81只指数的估值分位和四档判断，适合快速横向扫描。</p><a class="button primary" href="https://zhuliang0827.github.io/index-valuation/" target="_blank" rel="noreferrer">打开观察表</a></article>
+        <article class="card"><span class="tag">A股宽基</span><h3>A股宽基指数估值日报</h3><p>包含PE/PB、股债性价比、ETF资金、期权和期货基差等维度。</p><a class="button primary" href="https://alkaizar.github.io/cn-index-valuation/" target="_blank" rel="noreferrer">打开日报</a></article>
+        <article class="card"><span class="tag">每日简报</span><h3>ETF估值日报</h3><p>工作日自动发布的ETF估值简报，适合每天快速浏览。</p><a class="button primary" href="https://whatgaohui.github.io/etf-digest/" target="_blank" rel="noreferrer">打开日报</a></article>
+      </div>
+    </section>
+
+    <section>
+      <h2>数据入口</h2>
+      <div class="grid">
+        <article class="card"><span class="tag">指数估值</span><h3>蛋卷基金·指数估值中心</h3><p>本项目当前指数估值数据的主要公开来源。</p><a class="button primary" href="https://danjuanfunds.com/djmodule/value-center" target="_blank" rel="noreferrer">打开数据入口</a></article>
+        <article class="card"><span class="tag">历史估值</span><h3>理杏仁</h3><p>可查看较完整的历史PE、PB、股息率和估值分位；部分功能需要登录或付费。</p><a class="button primary" href="https://www.lixinger.com/" target="_blank" rel="noreferrer">打开理杏仁</a></article>
+        <article class="card"><span class="tag">指数数据</span><h3>乐咕乐咕</h3><p>指数估值、股债利差和市场数据入口。</p><a class="button primary" href="https://legulegu.com/stockdata/indices" target="_blank" rel="noreferrer">打开乐咕乐咕</a></article>
+      </div>
+    </section>
+
+    <section>
+      <h2>银行螺丝钉与韭圈儿：本地文件导入</h2>
+      <div class="notice">这两个产品主要通过微信小程序或登录后的 App 提供数据，当前没有确认到可公开、稳定且允许第三方自动抓取的接口。因此页面提供两个入口和本地导入功能：请在对应产品中使用其官方导出功能（CSV、Excel另存为CSV或JSON）后选择文件。文件只在当前浏览器中读取和保存，不会上传到 GitHub。</div>
+      <div class="import-box">
+        <div class="import-item"><span class="tag app">微信小程序</span><h3>银行螺丝钉</h3><p class="muted">请在微信中搜索“银行螺丝钉”。如果小程序支持导出，下载后选择文件导入。</p><button class="button" data-copy="银行螺丝钉">复制搜索名称</button><input id="screw-file" type="file" accept=".csv,.json,.txt"><div id="screw-status" class="status"></div></div>
+        <div class="import-item"><span class="tag app">移动 App</span><h3>韭圈儿</h3><p class="muted">请在手机应用商店或 App 内搜索“韭圈儿”。如果支持导出，下载后选择文件导入。</p><button class="button" data-copy="韭圈儿">复制搜索名称</button><input id="jiu-file" type="file" accept=".csv,.json,.txt"><div id="jiu-status" class="status"></div></div>
+      </div>
+      <div id="preview"></div>
+    </section>
+    <div class="foot">外部站点由各自维护，数据口径、更新时间和登录要求可能不同。本页面只提供链接和本地预览，不代表对第三方数据准确性或持续可用性的保证。</div>
+  </main>
+<script>
+const $ = id => document.getElementById(id);
+function parseCSV(text) { const rows=[]; let row=[], cell='', quoted=false; for(let i=0;i<text.length;i++){const c=text[i],n=text[i+1]; if(c==='"'&&quoted&&n==='"'){cell+='"';i++;} else if(c==='"') quoted=!quoted; else if(c===','&&!quoted){row.push(cell);cell='';} else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&n==='\n')i++;row.push(cell);if(row.some(x=>x!==''))rows.push(row);row=[];cell='';} else cell+=c;} if(cell||row.length){row.push(cell);rows.push(row);} if(!rows.length)return[]; const headers=rows[0].map((x,i)=>x.trim()||`字段${i+1}`); return rows.slice(1).map(r=>Object.fromEntries(headers.map((h,i)=>[h,r[i]??'']))); }
+function parseFile(text,name){if(name.toLowerCase().endsWith('.json')){const x=JSON.parse(text);return Array.isArray(x)?x:(Array.isArray(x.data)?x.data:[x]);}return parseCSV(text.replace(/^\uFEFF/,''));}
+function esc(x){return String(x??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+function preview(label,rows){const list=rows.filter(x=>x&&typeof x==='object').slice(0,20);if(!list.length){$('preview').innerHTML='<div class="notice">文件中没有识别到可显示的记录。</div>';return;}const keys=[...new Set(list.flatMap(x=>Object.keys(x)))].slice(0,12);$('preview').innerHTML=`<div class="card"><h3>${label}（预览前20行）</h3><div class="muted">数据保存在当前浏览器的本地页面中，不会同步到 GitHub。</div><div id="preview-table"><table><thead><tr>${keys.map(k=>`<th>${esc(k)}</th>`).join('')}</tr></thead><tbody>${list.map(x=>`<tr>${keys.map(k=>`<td>${esc(x[k])}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`;}
+function bind(fileId,statusId,label){$(fileId).addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;try{const rows=parseFile(await file.text(),file.name);localStorage.setItem(`valuation-import-${fileId}`,JSON.stringify({label,file:file.name,importedAt:new Date().toISOString(),rows}));$(statusId).textContent=`已读取 ${rows.length} 条记录：${file.name}`;preview(label,rows);}catch(err){$(statusId).textContent=`读取失败：${err.message}`;}});}
+bind('screw-file','screw-status','银行螺丝钉');bind('jiu-file','jiu-status','韭圈儿');
+document.querySelectorAll('[data-copy]').forEach(btn=>btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(btn.dataset.copy);btn.textContent='已复制';setTimeout(()=>btn.textContent='复制搜索名称',1500);}catch{btn.textContent=btn.dataset.copy;}}));
+</script>
+</body>
+</html>
